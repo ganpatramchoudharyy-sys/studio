@@ -33,8 +33,8 @@ export function Header() {
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         
         {/* Desktop Header */}
-        <div className="container hidden h-16 items-center md:flex relative">
-           <div className="flex items-center justify-start flex-1">
+        <div className="container hidden h-16 items-center justify-between md:flex relative">
+           <div className="flex items-center justify-start">
               <nav className="flex items-center space-x-6 text-sm font-medium">
                 {navLinks.map(link => (
                   <Link
@@ -48,13 +48,13 @@ export function Header() {
               </nav>
             </div>
 
-          <div className="flex items-center justify-center">
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
             <Link href="/" className="flex items-center space-x-2">
               <Logo className="h-6 w-auto" />
             </Link>
           </div>
 
-          <div className="flex items-center justify-end space-x-2 flex-1">
+          <div className="flex items-center justify-end space-x-2">
             <div className="md:w-auto md:flex-none">
               <form>
                 <div className="relative">
@@ -89,7 +89,7 @@ export function Header() {
 
         {/* Mobile Header */}
         <div className="md:hidden">
-          <div className="container grid h-14 grid-cols-3 items-center px-4">
+          <div className="container relative flex h-14 items-center justify-between px-4">
               <div className="flex items-center justify-start">
                 <Sheet>
                   <SheetTrigger asChild>
@@ -140,8 +140,8 @@ export function Header() {
                 </Sheet>
               </div>
 
-              <div className="flex items-center justify-center">
-                <Link href="/">
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+                <Link href="/" className="flex items-center justify-center">
                   <Logo className="h-6 w-auto" />
                 </Link>
               </div>
