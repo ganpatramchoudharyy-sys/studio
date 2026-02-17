@@ -33,25 +33,27 @@ export function Header() {
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         
         {/* Desktop Header */}
-        <div className="container hidden h-16 items-center md:flex">
-          <div className="mr-4 flex">
-            <Link href="/" className="mr-6 flex items-center space-x-2">
+        <div className="container hidden h-16 items-center md:grid md:grid-cols-3">
+          <nav className="flex items-center space-x-6 text-sm font-medium">
+            {navLinks.map(link => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="transition-colors hover:text-primary"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex justify-center">
+            <Link href="/" className="flex items-center space-x-2">
               <Logo className="h-6 w-auto" />
             </Link>
-            <nav className="flex items-center space-x-6 text-sm font-medium">
-              {navLinks.map(link => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="transition-colors hover:text-primary"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
           </div>
-          <div className="flex flex-1 items-center justify-end space-x-2">
-            <div className="w-full flex-1 md:w-auto md:flex-none">
+
+          <div className="flex items-center justify-end space-x-2">
+            <div className="md:w-auto md:flex-none">
               <form>
                 <div className="relative">
                   <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -85,61 +87,64 @@ export function Header() {
 
         {/* Mobile Header */}
         <div className="md:hidden">
-          <div className="container flex h-14 items-center px-4">
-              <Sheet>
-                <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="-ml-2">
-                    <Menu className="h-6 w-6" />
-                    <span className="sr-only">Open menu</span>
-                  </Button>
-                </SheetTrigger>
-                <SheetContent side="left" className="w-3/4 max-w-sm p-0">
-                  <SheetHeader className="p-4 border-b bg-primary text-primary-foreground">
-                    <SheetTitle>
-                      <Link href="/login" className="flex items-center gap-3">
-                        <div className="bg-background text-primary rounded-full h-10 w-10 flex items-center justify-center">
-                          <User className="h-6 w-6" />
+          <div className="container grid grid-cols-3 h-14 items-center px-4">
+              <div className="flex justify-start">
+                <Sheet>
+                  <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon" className="-ml-2">
+                      <Menu className="h-6 w-6" />
+                      <span className="sr-only">Open menu</span>
+                    </Button>
+                  </SheetTrigger>
+                  <SheetContent side="left" className="w-3/4 max-w-sm p-0">
+                    <SheetHeader className="p-4 border-b bg-primary text-primary-foreground">
+                      <SheetTitle>
+                        <Link href="/login" className="flex items-center gap-3">
+                          <div className="bg-background text-primary rounded-full h-10 w-10 flex items-center justify-center">
+                            <User className="h-6 w-6" />
+                          </div>
+                          <div>
+                            <p className="font-bold text-lg">Hello, Sign In</p>
+                          </div>
+                        </Link>
+                      </SheetTitle>
+                    </SheetHeader>
+                    <nav className="flex flex-col p-4 space-y-2 overflow-y-auto">
+                      <div>
+                        <h3 className="font-semibold mb-2 text-base p-2">Shop by Category</h3>
+                        <div className="flex flex-col space-y-1">
+                          {categories.map(category => (
+                            <Link
+                              key={category.id}
+                              href={`/products?category=${category.id}`}
+                              className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary"
+                            >
+                              {category.name}
+                            </Link>
+                          ))}
                         </div>
-                        <div>
-                          <p className="font-bold text-lg">Hello, Sign In</p>
+                      </div>
+                      <Separator />
+                      <div>
+                        <h3 className="font-semibold mb-2 text-base p-2">Help & Settings</h3>
+                        <div className="flex flex-col space-y-1">
+                          <Link href="/login" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Your Account</Link>
+                          <Link href="/seller/dashboard" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Sell on eBazaar</Link>
+                          <Link href="/" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Sign Out</Link>
                         </div>
-                      </Link>
-                    </SheetTitle>
-                  </SheetHeader>
-                  <nav className="flex flex-col p-4 space-y-2 overflow-y-auto">
-                    <div>
-                      <h3 className="font-semibold mb-2 text-base p-2">Shop by Category</h3>
-                      <div className="flex flex-col space-y-1">
-                        {categories.map(category => (
-                          <Link
-                            key={category.id}
-                            href={`/products?category=${category.id}`}
-                            className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary"
-                          >
-                            {category.name}
-                          </Link>
-                        ))}
                       </div>
-                    </div>
-                    <Separator />
-                    <div>
-                      <h3 className="font-semibold mb-2 text-base p-2">Help & Settings</h3>
-                      <div className="flex flex-col space-y-1">
-                        <Link href="/login" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Your Account</Link>
-                        <Link href="/seller/dashboard" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Sell on eBazaar</Link>
-                        <Link href="/" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Sign Out</Link>
-                      </div>
-                    </div>
-                  </nav>
-                </SheetContent>
-              </Sheet>
+                    </nav>
+                  </SheetContent>
+                </Sheet>
+              </div>
 
-              <div className="flex items-center flex-1 justify-center">
+              <div className="flex justify-center">
                 <Link href="/">
                   <Logo className="h-6 w-auto" />
                 </Link>
               </div>
-              <div className="flex items-center justify-end">
+              
+              <div className="flex justify-end">
                 <Button asChild variant="ghost" size="icon" className="relative">
                   <Link href="/cart">
                     <ShoppingCart className="h-6 w-6" />
