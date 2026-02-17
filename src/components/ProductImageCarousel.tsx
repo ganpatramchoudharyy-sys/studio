@@ -14,6 +14,8 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
+  DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from '@/lib/utils';
 import { ZoomIn } from 'lucide-react';
@@ -111,6 +113,8 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
 
       <Dialog open={isZoomDialogOpen} onOpenChange={setIsZoomDialogOpen}>
         <DialogContent className="max-w-5xl w-[90vw] h-[90vh] p-2 border-0 bg-transparent shadow-none">
+            <DialogTitle className="sr-only">{`Zoomed view of ${productName}`}</DialogTitle>
+            <DialogDescription className="sr-only">{`Image ${zoomedImageIndex + 1} of ${images.length}`}</DialogDescription>
             <Carousel setApi={setZoomApi} opts={{ startIndex: zoomedImageIndex, loop: true }} className="w-full h-full">
                 <CarouselContent className="h-full">
                     {images.map((image) => (
