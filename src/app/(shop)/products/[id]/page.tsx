@@ -106,7 +106,7 @@ export default function ProductDetailPage() {
           {product.variants?.size && (
             <div className="mb-6">
               <h3 className="text-sm font-medium text-muted-foreground mb-2">Size: {selectedSize}</h3>
-              <div className="flex gap-2">
+              <div className="flex gap-2 flex-wrap">
                 {product.variants.size.map(size => (
                   <Button
                     key={size}
@@ -120,28 +120,30 @@ export default function ProductDetailPage() {
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-4 mb-6">
-            <div className="flex items-center border rounded-md">
-              <Button variant="ghost" size="icon" onClick={() => setQuantity(q => Math.max(1, q - 1))}>-</Button>
-              <span className="w-12 text-center">{quantity}</span>
-              <Button variant="ghost" size="icon" onClick={() => setQuantity(q => q + 1)}>+</Button>
-            </div>
-            <div className="flex-1 flex gap-3">
-                <Button size="lg" className="flex-1" variant="outline" onClick={handleAddToCart}>
-                  Add to Cart
-                </Button>
-                <Button size="lg" className="flex-1" onClick={handleBuyNow}>
-                  Buy Now
-                </Button>
-            </div>
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="icon" aria-label="Add to wishlist">
-                  <Heart />
-              </Button>
-               <Button variant="outline" size="icon" aria-label="Share product" onClick={handleShare}>
-                  <Share2 />
-              </Button>
-            </div>
+          <div className="flex flex-col gap-4 mt-6">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <Button size="lg" variant="outline" onClick={handleAddToCart}>
+                    Add to Cart
+                  </Button>
+                  <Button size="lg" onClick={handleBuyNow}>
+                    Buy Now
+                  </Button>
+              </div>
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center border rounded-md">
+                    <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => setQuantity(q => Math.max(1, q - 1))}>-</Button>
+                    <span className="w-12 text-center font-medium">{quantity}</span>
+                    <Button variant="ghost" size="icon" className="h-9 w-9" onClick={() => setQuantity(q => q + 1)}>+</Button>
+                </div>
+                <div className="flex items-center gap-2">
+                    <Button variant="outline" size="icon" aria-label="Add to wishlist">
+                        <Heart />
+                    </Button>
+                    <Button variant="outline" size="icon" aria-label="Share product" onClick={handleShare}>
+                        <Share2 />
+                    </Button>
+                </div>
+             </div>
           </div>
         </div>
       </div>
