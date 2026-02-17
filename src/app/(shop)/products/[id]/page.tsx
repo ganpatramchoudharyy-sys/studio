@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { notFound, useParams } from 'next/navigation';
+import { notFound, useParams, useRouter } from 'next/navigation';
 import { products } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -17,6 +17,7 @@ export default function ProductDetailPage() {
   const product = products.find((p) => p.id === params.id);
   const { addToCart } = useCart();
   const { toast } = useToast();
+  const router = useRouter();
 
   const [selectedColor, setSelectedColor] = useState<string | undefined>(product?.variants?.color?.[0]);
   const [selectedSize, setSelectedSize] = useState<string | undefined>(product?.variants?.size?.[0]);
@@ -30,6 +31,11 @@ export default function ProductDetailPage() {
     addToCart(product, quantity, { color: selectedColor, size: selectedSize });
   };
   
+  const handleBuyNow = () => {
+    addToCart(product, quantity, { color: selectedColor, size: selectedSize });
+    router.push('/checkout');
+  };
+
   const handleShare = () => {
     const url = window.location.href;
     // In a real app, you might add a reseller ref ID, e.g. `${url}?ref=reseller123`
@@ -113,23 +119,29 @@ export default function ProductDetailPage() {
             </div>
           )}
 
-          <div className="flex items-center gap-4 mb-6">
+          <div className="flex flex-wrap items-center gap-4 mb-6">
             <div className="flex items-center border rounded-md">
-              <Button variant="ghost" size="icon" onClick={() => setQuantity(q => Math.max(1, q-1))}>-</Button>
+              <Button variant="ghost" size="icon" onClick={() => setQuantity(q => Math.max(1, q - 1))}>-</Button>
               <span className="w-12 text-center">{quantity}</span>
-              <Button variant="ghost" size="icon" onClick={() => setQuantity(q => q+1)}>+</Button>
+              <Button variant="ghost" size="icon" onClick={() => setQuantity(q => q + 1)}>+</Button>
             </div>
-            <Button size="lg" className="flex-1" onClick={handleAddToCart}>
-              Add to Cart
-            </Button>
-            <Button variant="outline" size="icon" aria-label="Add to wishlist">
-                <Heart />
-            </Button>
-             <Button variant="outline" size="icon" aria-label="Share product" onClick={handleShare}>
-                <Share2 />
-            </Button>
+            <div className="flex-1 flex gap-3 min-w-[240px]">
+                <Button size="lg" className="flex-1" variant="outline" onClick={handleAddToCart}>
+                  Add to Cart
+                </Button>
+                <Button size="lg" className="flex-1" onClick={handleBuyNow}>
+                  Buy Now
+                </Button>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button variant="outline" size="icon" aria-label="Add to wishlist">
+                  <Heart />
+              </Button>
+               <Button variant="outline" size="icon" aria-label="Share product" onClick={handleShare}>
+                  <Share2 />
+              </Button>
+            </div>
           </div>
-
         </div>
       </div>
     </div>

@@ -1,0 +1,22 @@
+{
+  "name": "eBazaar - Your Online Marketplace",
+  "short_name": "eBazaar",
+  "description": "eBazaar is your premier online marketplace for everything you need, from cutting-edge electronics to unique handcrafted goods.",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#9D4EDD",
+  "background_color": "#FFFFFF",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait"
+}

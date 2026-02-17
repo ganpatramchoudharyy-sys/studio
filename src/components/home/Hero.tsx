@@ -22,7 +22,7 @@ export function Hero() {
       <div className="relative h-full flex items-end pb-16">
         <div className="container text-center">
           <div className="bg-white/80 dark:bg-black/60 backdrop-blur-sm p-8 rounded-lg inline-block max-w-2xl mx-auto shadow-xl">
-             <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight text-primary">
+             <h1 className="text-4xl sm:text-5xl md:text-6xl font-headline font-bold tracking-tight text-primary">
               Discover Your Next Find
             </h1>
             <p className="mt-4 text-lg text-foreground/80 max-w-xl mx-auto">
