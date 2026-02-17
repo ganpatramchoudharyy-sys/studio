@@ -1,0 +1,47 @@
+export type Product = {
+  id: string;
+  name: string;
+  description: string;
+  images: { id: string; url: string; alt: string }[];
+  price: number;
+  category: string;
+  variants?: {
+    size?: string[];
+    color?: string[];
+  };
+  rating: number;
+  reviewCount: number;
+};
+
+export type Category = {
+  id: string;
+  name: string;
+  image: {
+    id: string;
+    url: string;
+    alt: string;
+  };
+};
+
+export type CartItem = Product & {
+  quantity: number;
+  selectedSize?: string;
+  selectedColor?: string;
+};
+
+export type Order = {
+  id: string;
+  customerName: string;
+  items: CartItem[];
+  total: number;
+  status: 'Pending' | 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled';
+  date: string;
+};
+
+export type Seller = {
+  id: string;
+  name: string;
+  status: 'Approved' | 'Pending' | 'Rejected';
+  storeName: string;
+  registrationDate: string;
+};

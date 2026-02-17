@@ -1,0 +1,102 @@
+'use client';
+
+import { useState } from 'react';
+import { notFound } from 'next/navigation';
+import { products } from '@/lib/data';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { StarRating } from '@/components/StarRating';
+import { ProductImageCarousel } from '@/components/ProductImageCarousel';
+import { useCart } from '@/context/CartContext';
+import { cn } from '@/lib/utils';
+import { Heart } from 'lucide-react';
+
+export default function ProductDetailPage({ params }: { params: { id: string } }) {
+  const product = products.find((p) => p.id === params.id);
+  const { addToCart } = useCart();
+
+  const [selectedColor, setSelectedColor] = useState<string | undefined>(product?.variants?.color?.[0]);
+  const [selectedSize, setSelectedSize] = useState<string | undefined>(product?.variants?.size?.[0]);
+  const [quantity, setQuantity] = useState(1);
+
+  if (!product) {
+    notFound();
+  }
+
+  const handleAddToCart = () => {
+    addToCart(product, quantity, { color: selectedColor, size: selectedSize });
+  };
+
+  return (
+    <div className="container py-12">
+      <div className="grid md:grid-cols-2 gap-12">
+        <div>
+          <ProductImageCarousel images={product.images} productName={product.name} />
+        </div>
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight mb-2">{product.name}</h1>
+          <div className="flex items-center gap-2 mb-4">
+            <StarRating rating={product.rating} />
+            <span className="text-sm text-muted-foreground">({product.reviewCount} reviews)</span>
+          </div>
+          <p className="text-3xl font-bold text-primary mb-6">${product.price.toFixed(2)}</p>
+          <p className="text-muted-foreground leading-relaxed">{product.description}</p>
+          
+          <Separator className="my-6" />
+
+          {product.variants?.color && (
+            <div className="mb-4">
+              <h3 className="text-sm font-medium text-muted-foreground mb-2">Color: {selectedColor}</h3>
+              <div className="flex gap-2">
+                {product.variants.color.map(color => (
+                  <button
+                    key={color}
+                    onClick={() => setSelectedColor(color)}
+                    className={cn(
+                      "h-8 w-8 rounded-full border-2 transition",
+                      selectedColor === color ? 'border-primary' : 'border-border'
+                    )}
+                    style={{ backgroundColor: color.toLowerCase() }}
+                    aria-label={`Select color ${color}`}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {product.variants?.size && (
+            <div className="mb-6">
+              <h3 className="text-sm font-medium text-muted-foreground mb-2">Size: {selectedSize}</h3>
+              <div className="flex gap-2">
+                {product.variants.size.map(size => (
+                  <Button
+                    key={size}
+                    variant={selectedSize === size ? 'default' : 'outline'}
+                    onClick={() => setSelectedSize(size)}
+                  >
+                    {size}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="flex items-center gap-4 mb-6">
+            <div className="flex items-center border rounded-md">
+              <Button variant="ghost" size="icon" onClick={() => setQuantity(q => Math.max(1, q-1))}>-</Button>
+              <span className="w-12 text-center">{quantity}</span>
+              <Button variant="ghost" size="icon" onClick={() => setQuantity(q => q+1)}>+</Button>
+            </div>
+            <Button size="lg" className="flex-1" onClick={handleAddToCart}>
+              Add to Cart
+            </Button>
+            <Button variant="outline" size="icon" aria-label="Add to wishlist">
+                <Heart />
+            </Button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  );
+}

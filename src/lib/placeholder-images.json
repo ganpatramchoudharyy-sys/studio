@@ -1,3 +1,88 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A vibrant marketplace scene.",
+      "imageUrl": "https://images.unsplash.com/photo-1579794006296-9024814d89f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYXJrZXRwbGFjZSUyMHNob3BwaW5nfGVufDB8fHx8MTc3MTI5MTA5M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "marketplace shopping"
+    },
+    {
+      "id": "category-electronics",
+      "description": "Modern electronic gadgets.",
+      "imageUrl": "https://images.unsplash.com/photo-1717295248380-9b10f252dbcb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxlbGVjdHJvbmljcyUyMGdhZGdldHN8ZW58MHx8fHwxNzcxMjE2ODIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "electronics gadgets"
+    },
+    {
+      "id": "category-apparel",
+      "description": "Stylish clothing on display.",
+      "imageUrl": "https://images.unsplash.com/photo-1685883785843-049df7767ce1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmYXNoaW9uJTIwYXBwYXJlbHxlbnwwfHx8fDE3NzEyNDg5Mjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fashion apparel"
+    },
+    {
+      "id": "category-books",
+      "description": "A collection of books.",
+      "imageUrl": "https://images.unsplash.com/photo-1709924168698-620ea32c3488?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxib29rcyUyMGxpYnJhcnl8ZW58MHx8fHwxNzcxMjc3NDE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "books library"
+    },
+    {
+      "id": "category-home-goods",
+      "description": "Cozy home decor items.",
+      "imageUrl": "https://images.unsplash.com/photo-1615873968403-89e068629265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxob21lJTIwZGVjb3J8ZW58MHx8fHwxNzcxMjYwNzc3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "home decor"
+    },
+    {
+      "id": "product-1-1",
+      "description": "Wireless headphones.",
+      "imageUrl": "https://images.unsplash.com/photo-1572119244337-bcb4aae995af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZWFkcGhvbmVzJTIwYXVkaW98ZW58MHx8fHwxNzcxMjkxMDkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "headphones audio"
+    },
+    {
+      "id": "product-1-2",
+      "description": "Side view of wireless headphones.",
+      "imageUrl": "https://images.unsplash.com/photo-1667597367184-3255259db465?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxoZWFkcGhvbmVzJTIwcHJvZHVjdHxlbnwwfHx8fDE3NzEyNTM3NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "headphones product"
+    },
+    {
+      "id": "product-2-1",
+      "description": "A stylish leather jacket.",
+      "imageUrl": "https://images.unsplash.com/photo-1551028719-00167b16eac5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsZWF0aGVyJTIwamFja2V0fGVufDB8fHx8MTc3MTIyMjk5M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leather jacket"
+    },
+    {
+      "id": "product-3-1",
+      "description": "A vintage-style camera.",
+      "imageUrl": "https://images.unsplash.com/photo-1528594498426-ea65fdafcbf4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx2aW50YWdlJTIwY2FtZXJhfGVufDB8fHx8MTc3MTI0OTcxMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vintage camera"
+    },
+    {
+      "id": "product-4-1",
+      "description": "A comfortable running shoe.",
+      "imageUrl": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxydW5uaW5nJTIwc2hvZXxlbnwwfHx8fDE3NzEyMjY4MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "running shoe"
+    },
+    {
+      "id": "product-5-1",
+      "description": "A smart watch with a black band.",
+      "imageUrl": "https://images.unsplash.com/photo-1617043786394-f977fa12eddf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c21hcnQlMjB3YXRjaHxlbnwwfHx8fDE3NzEyNjk2NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smart watch"
+    },
+    {
+      "id": "product-6-1",
+      "description": "A modern ceramic vase.",
+      "imageUrl": "https://images.unsplash.com/photo-1708985411160-8fd354acdc2a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjZXJhbWljJTIwdmFzZXxlbnwwfHx8fDE3NzEyMzk0OTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ceramic vase"
+    },
+    {
+      "id": "product-7-1",
+      "description": "A hardcover fantasy novel.",
+      "imageUrl": "https://images.unsplash.com/photo-1528459105426-b9548367069b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxib29rJTIwY292ZXJ8ZW58MHx8fHwxNzcxMTk3MDk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "book cover"
+    },
+    {
+      "id": "product-8-1",
+      "description": "A denim jacket.",
+      "imageUrl": "https://images.unsplash.com/photo-1608147152875-b0eb0c53d491?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZW5pbSUyMGphY2tldHxlbnwwfHx8fDE3NzEyNTcxODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "denim jacket"
+    }
+  ]
 }
