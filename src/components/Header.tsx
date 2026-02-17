@@ -33,7 +33,7 @@ export function Header() {
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         
         {/* Desktop Header */}
-        <div className="container hidden h-16 items-center md:grid md:grid-cols-3">
+        <div className="container hidden h-16 items-center md:flex md:justify-between relative">
           <nav className="flex items-center space-x-6 text-sm font-medium">
             {navLinks.map(link => (
               <Link
@@ -46,7 +46,7 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex justify-center">
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
             <Link href="/" className="flex items-center space-x-2">
               <Logo className="h-6 w-auto" />
             </Link>
@@ -87,8 +87,8 @@ export function Header() {
 
         {/* Mobile Header */}
         <div className="md:hidden">
-          <div className="container grid grid-cols-3 h-14 items-center px-4">
-              <div className="flex justify-start">
+          <div className="container relative flex h-14 items-center justify-between px-4">
+              <div className="flex items-center">
                 <Sheet>
                   <SheetTrigger asChild>
                     <Button variant="ghost" size="icon" className="-ml-2">
@@ -138,13 +138,13 @@ export function Header() {
                 </Sheet>
               </div>
 
-              <div className="flex justify-center">
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                 <Link href="/">
                   <Logo className="h-6 w-auto" />
                 </Link>
               </div>
               
-              <div className="flex justify-end">
+              <div className="flex items-center">
                 <Button asChild variant="ghost" size="icon" className="relative">
                   <Link href="/cart">
                     <ShoppingCart className="h-6 w-6" />
