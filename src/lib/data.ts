@@ -222,6 +222,14 @@ export const orders: Order[] = [
     status: 'Processing',
     date: '2024-05-20',
   },
+  {
+    id: 'order-104',
+    customerName: 'David Lee',
+    items: [{ ...products[7], quantity: 1, selectedSize: 'M', selectedColor: 'Washed Black' }],
+    total: 89.99,
+    status: 'Shipped',
+    date: '2024-05-26',
+  },
 ];
 
 export const payments: Payment[] = [
@@ -248,5 +256,13 @@ export const payments: Payment[] = [
       amount: 50.00,
       status: 'Pending',
       date: '2024-05-15',
+    },
+    {
+      id: 'pay-004',
+      resellerName: 'Fashion Forward',
+      orderId: 'order-104',
+      amount: 15.75,
+      status: 'Pending',
+      date: '2024-05-28',
     },
   ];

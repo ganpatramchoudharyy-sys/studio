@@ -13,13 +13,13 @@ import {
   SidebarFooter,
 } from '@/components/ui/sidebar';
 import Logo from '@/components/Logo';
-import { LayoutDashboard, Package, ShoppingCart, LogOut } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { LayoutDashboard, Package, ShoppingCart, LogOut, CreditCard } from 'lucide-react';
 
 const menuItems = [
   { href: '/seller/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/seller/dashboard/products', label: 'Products', icon: Package },
   { href: '/seller/dashboard/orders', label: 'Orders', icon: ShoppingCart },
+  { href: '/seller/dashboard/earnings', label: 'Earnings', icon: CreditCard },
 ];
 
 export function SellerSidebar() {
