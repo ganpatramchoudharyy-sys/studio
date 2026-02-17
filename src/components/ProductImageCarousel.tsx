@@ -40,16 +40,16 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
   const zoomFactor = 2.5;
 
   return (
-    <div className="grid grid-cols-[auto_1fr] gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-4">
       {/* Thumbnails */}
-      <div className="flex flex-col gap-2">
+      <div className="md:order-1 flex flex-row gap-2 overflow-x-auto md:flex-col md:gap-2 pb-2 md:pb-0">
         {images.map((image, index) => (
           <button
             key={`thumb-${image.id}`}
             onClick={() => setActiveIndex(index)}
             onMouseEnter={() => setActiveIndex(index)}
             className={cn(
-              'aspect-square w-16 h-16 overflow-hidden rounded-md border-2 transition-all cursor-pointer',
+              'aspect-square w-16 h-16 shrink-0 overflow-hidden rounded-md border-2 transition-all cursor-pointer',
               index === activeIndex ? 'border-primary' : 'border-border hover:border-primary/50'
             )}
           >
@@ -66,7 +66,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
       </div>
       
       {/* Main Image and Zoom Pane Container */}
-      <div className="relative">
+      <div className="relative md:order-2">
         <div
           className="relative w-full aspect-square cursor-crosshair rounded-md overflow-hidden"
           onMouseEnter={() => setIsZooming(true)}

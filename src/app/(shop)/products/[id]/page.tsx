@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { notFound, useParams, useRouter } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { products } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -11,6 +11,7 @@ import { useCart } from '@/context/CartContext';
 import { cn } from '@/lib/utils';
 import { Heart, Share2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 export default function ProductDetailPage() {
   const params = useParams<{ id: string }>();
@@ -55,8 +56,8 @@ export default function ProductDetailPage() {
   };
 
   return (
-    <div className="container py-12">
-      <div className="grid md:grid-cols-2 gap-12">
+    <div className="container py-8 md:py-12">
+      <div className="grid md:grid-cols-2 gap-8 md:gap-12">
         <div>
           <ProductImageCarousel images={product.images} productName={product.name} />
         </div>
@@ -125,7 +126,7 @@ export default function ProductDetailPage() {
               <span className="w-12 text-center">{quantity}</span>
               <Button variant="ghost" size="icon" onClick={() => setQuantity(q => q + 1)}>+</Button>
             </div>
-            <div className="flex-1 flex gap-3 min-w-[240px]">
+            <div className="flex-1 flex gap-3">
                 <Button size="lg" className="flex-1" variant="outline" onClick={handleAddToCart}>
                   Add to Cart
                 </Button>
