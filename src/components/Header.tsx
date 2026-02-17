@@ -33,26 +33,28 @@ export function Header() {
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         
         {/* Desktop Header */}
-        <div className="container hidden h-16 items-center md:flex md:justify-between relative">
-          <nav className="flex items-center space-x-6 text-sm font-medium">
-            {navLinks.map(link => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="transition-colors hover:text-primary"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+        <div className="container hidden h-16 items-center md:flex relative">
+           <div className="flex items-center justify-start flex-1">
+              <nav className="flex items-center space-x-6 text-sm font-medium">
+                {navLinks.map(link => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="transition-colors hover:text-primary"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
 
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+          <div className="flex items-center justify-center">
             <Link href="/" className="flex items-center space-x-2">
               <Logo className="h-6 w-auto" />
             </Link>
           </div>
 
-          <div className="flex items-center justify-end space-x-2">
+          <div className="flex items-center justify-end space-x-2 flex-1">
             <div className="md:w-auto md:flex-none">
               <form>
                 <div className="relative">
