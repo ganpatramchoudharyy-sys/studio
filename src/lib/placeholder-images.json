@@ -83,6 +83,30 @@
       "description": "A denim jacket.",
       "imageUrl": "https://images.unsplash.com/photo-1608147152875-b0eb0c53d491?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZW5pbSUyMGphY2tldHxlbnwwfHx8fDE3NzEyNTcxODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "denim jacket"
+    },
+    {
+      "id": "brand-sony",
+      "description": "Sony logo",
+      "imageUrl": "https://images.unsplash.com/photo-1736337271086-277e15477ea8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzb255JTIwbG9nb3xlbnwwfHx8fDE3NzEyOTIyMzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sony logo"
+    },
+    {
+      "id": "brand-nike",
+      "description": "Nike logo",
+      "imageUrl": "https://images.unsplash.com/photo-1637844528447-aee837ccfc7f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxuaWtlJTIwbG9nb3xlbnwwfHx8fDE3NzEyOTIyMzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nike logo"
+    },
+    {
+      "id": "brand-penguin",
+      "description": "Penguin Books logo",
+      "imageUrl": "https://images.unsplash.com/photo-1628857623660-de77c0492633?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZW5ndWluJTIwYm9va3N8ZW58MHx8fHwxNzcxMjkyMjM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "penguin books"
+    },
+    {
+      "id": "brand-ikea",
+      "description": "IKEA logo",
+      "imageUrl": "https://images.unsplash.com/photo-1679050367261-d7a4a7747ef4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxpa2VhJTIwbG9nb3xlbnwwfHx8fDE3NzEyOTIyMzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ikea logo"
     }
   ]
 }

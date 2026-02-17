@@ -1,4 +1,4 @@
-import type { Product, Category, Order, Seller } from './types';
+import type { Product, Category, Order, Seller, Brand } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
 const findImage = (id: string) => {
@@ -25,6 +25,25 @@ export const categories: Category[] = [
   },
 ];
 
+export const brands: Brand[] = [
+  {
+    id: 'sony',
+    name: 'Sony',
+    image: findImage('brand-sony'),
+  },
+  { id: 'nike', name: 'Nike', image: findImage('brand-nike') },
+  {
+    id: 'penguin-books',
+    name: 'Penguin Books',
+    image: findImage('brand-penguin'),
+  },
+  {
+    id: 'ikea',
+    name: 'IKEA',
+    image: findImage('brand-ikea'),
+  },
+];
+
 export const products: Product[] = [
   {
     id: '1',
@@ -34,6 +53,7 @@ export const products: Product[] = [
     images: [findImage('product-1-1'), findImage('product-1-2')],
     price: 199.99,
     category: 'Electronics',
+    brand: 'Sony',
     variants: {
       color: ['Black', 'White', 'Blue'],
     },
@@ -48,6 +68,7 @@ export const products: Product[] = [
     images: [findImage('product-2-1')],
     price: 249.5,
     category: 'Apparel',
+    brand: 'Rust & Hide',
     variants: {
       size: ['S', 'M', 'L', 'XL'],
     },
@@ -62,6 +83,7 @@ export const products: Product[] = [
     images: [findImage('product-3-1')],
     price: 320.0,
     category: 'Electronics',
+    brand: 'RetroCam',
     rating: 4.9,
     reviewCount: 45,
   },
@@ -73,6 +95,7 @@ export const products: Product[] = [
     images: [findImage('product-4-1')],
     price: 135.0,
     category: 'Apparel',
+    brand: 'Nike',
     variants: {
       size: ['8', '9', '10', '11', '12'],
       color: ['Red', 'Black', 'Grey'],
@@ -88,6 +111,7 @@ export const products: Product[] = [
     images: [findImage('product-5-1')],
     price: 299.0,
     category: 'Electronics',
+    brand: 'Chronos',
     variants: {
       color: ['Midnight Black', 'Silver Frost', 'Rose Gold'],
     },
@@ -102,6 +126,7 @@ export const products: Product[] = [
     images: [findImage('product-6-1')],
     price: 75.0,
     category: 'Home Goods',
+    brand: 'IKEA',
     rating: 4.9,
     reviewCount: 60,
   },
@@ -113,6 +138,7 @@ export const products: Product[] = [
     images: [findImage('product-7-1')],
     price: 29.99,
     category: 'Books',
+    brand: 'Penguin Books',
     rating: 4.8,
     reviewCount: 342,
   },
@@ -124,6 +150,7 @@ export const products: Product[] = [
     images: [findImage('product-8-1')],
     price: 89.99,
     category: 'Apparel',
+    brand: 'Urban Outfitters',
     variants: {
       size: ['S', 'M', 'L'],
       color: ['Classic Blue', 'Washed Black'],

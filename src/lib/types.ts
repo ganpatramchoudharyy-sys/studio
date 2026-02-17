@@ -5,6 +5,7 @@ export type Product = {
   images: { id: string; url: string; alt: string }[];
   price: number;
   category: string;
+  brand: string;
   variants?: {
     size?: string[];
     color?: string[];
@@ -14,6 +15,16 @@ export type Product = {
 };
 
 export type Category = {
+  id: string;
+  name: string;
+  image: {
+    id: string;
+    url: string;
+    alt: string;
+  };
+};
+
+export type Brand = {
   id: string;
   name: string;
   image: {

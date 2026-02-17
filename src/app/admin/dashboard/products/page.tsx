@@ -38,6 +38,7 @@ export default function AdminProductsPage() {
             <TableRow>
               <TableHead className="hidden w-[100px] sm:table-cell">Image</TableHead>
               <TableHead>Name</TableHead>
+              <TableHead>Brand</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Price</TableHead>
               <TableHead>Actions</TableHead>
@@ -56,6 +57,7 @@ export default function AdminProductsPage() {
                   />
                 </TableCell>
                 <TableCell className="font-medium">{product.name}</TableCell>
+                <TableCell>{product.brand}</TableCell>
                 <TableCell>
                   <Badge variant={Math.random() > 0.5 ? "default" : "secondary"}>
                     {Math.random() > 0.5 ? "Approved" : "Pending"}

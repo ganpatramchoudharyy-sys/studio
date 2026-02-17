@@ -1,7 +1,7 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { products, categories } from '@/lib/data';
+import { products, categories, brands } from '@/lib/data';
 import { ProductCard } from '@/components/ProductCard';
 import {
   Select,
@@ -23,15 +23,29 @@ import { Label } from "@/components/ui/label";
 export default function ProductsPage() {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get('category');
+  const brandParam = searchParams.get('brand');
 
   // In a real app, filtering and sorting would happen on the server/API.
-  const filteredProducts = categoryParam
-    ? products.filter(p => p.category.toLowerCase() === categoryParam.toLowerCase())
-    : products;
+  let filteredProducts = products;
+  if (categoryParam) {
+    filteredProducts = filteredProducts.filter(p => p.category.toLowerCase() === categoryParam.toLowerCase());
+  }
+  if (brandParam) {
+    const brand = brands.find(b => b.id === brandParam);
+    if (brand) {
+      filteredProducts = filteredProducts.filter(p => p.brand === brand.name);
+    }
+  }
 
   const pageTitle = categoryParam 
     ? categories.find(c => c.id === categoryParam)?.name || 'Products' 
+    : brandParam
+    ? brands.find(b => b.id === brandParam)?.name || 'Products'
     : 'All Products';
+  
+  const defaultAccordionValues = [];
+  if (categoryParam) defaultAccordionValues.push('category');
+  if (brandParam) defaultAccordionValues.push('brand');
 
   return (
     <div className="container py-8">
@@ -40,7 +54,7 @@ export default function ProductsPage() {
         <aside className="lg:col-span-1">
           <div className="sticky top-20">
             <h2 className="text-2xl font-bold mb-4">Filters</h2>
-            <Accordion type="multiple" defaultValue={['category']} className="w-full">
+            <Accordion type="multiple" defaultValue={defaultAccordionValues.length > 0 ? defaultAccordionValues : ['category']} className="w-full">
               <AccordionItem value="category">
                 <AccordionTrigger>Category</AccordionTrigger>
                 <AccordionContent>
@@ -49,6 +63,19 @@ export default function ProductsPage() {
                       <div key={cat.id} className="flex items-center space-x-2">
                         <Checkbox id={cat.id} defaultChecked={cat.id === categoryParam} />
                         <Label htmlFor={cat.id}>{cat.name}</Label>
+                      </div>
+                    ))}
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="brand">
+                <AccordionTrigger>Brand</AccordionTrigger>
+                <AccordionContent>
+                  <div className="space-y-2">
+                    {brands.map(brand => (
+                      <div key={brand.id} className="flex items-center space-x-2">
+                        <Checkbox id={brand.id} defaultChecked={brand.id === brandParam} />
+                        <Label htmlFor={brand.id}>{brand.name}</Label>
                       </div>
                     ))}
                   </div>

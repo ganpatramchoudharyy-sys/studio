@@ -16,6 +16,7 @@ import { useToast } from '@/hooks/use-toast';
 export default function NewProductPage() {
   const [description, setDescription] = useState('');
   const [productName, setProductName] = useState('');
+  const [brand, setBrand] = useState('');
   const [category, setCategory] = useState('');
   const [features, setFeatures] = useState('');
   const [isPending, startTransition] = useTransition();
@@ -81,6 +82,10 @@ export default function NewProductPage() {
               <div>
                 <Label htmlFor="product-name">Product Name</Label>
                 <Input id="product-name" value={productName} onChange={(e) => setProductName(e.target.value)} />
+              </div>
+              <div>
+                <Label htmlFor="brand">Brand</Label>
+                <Input id="brand" value={brand} onChange={(e) => setBrand(e.target.value)} />
               </div>
               <div>
                 <Label htmlFor="category">Category</Label>
