@@ -6,6 +6,8 @@ import { useCart } from '@/context/CartContext';
 import {
   Sheet,
   SheetContent,
+  SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import Logo from './Logo';
@@ -56,11 +58,15 @@ export function MobileBottomNav() {
                 <span>Menu</span>
             </div>
         </SheetTrigger>
-        <SheetContent side="left" className="w-3/4">
-          <Link href="/" className="mb-8">
-            <Logo className="h-6 w-auto" />
-          </Link>
-          <nav className="flex flex-col space-y-4">
+        <SheetContent side="left" className="w-3/4 p-0">
+          <SheetHeader className="p-6 border-b">
+            <SheetTitle>
+              <Link href="/">
+                <Logo className="h-6 w-auto" />
+              </Link>
+            </SheetTitle>
+          </SheetHeader>
+          <nav className="flex flex-col space-y-4 p-6">
             {mainNavLinks.map(link => (
               <Link
                 key={link.href}
