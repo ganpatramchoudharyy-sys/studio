@@ -68,7 +68,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
       {/* Main Image and Zoom Pane Container */}
       <div className="relative">
         <div
-          className="relative w-full aspect-square cursor-crosshair overflow-hidden"
+          className="relative w-full aspect-square cursor-crosshair rounded-md overflow-hidden"
           onMouseEnter={() => setIsZooming(true)}
           onMouseLeave={() => setIsZooming(false)}
           onMouseMove={handleMouseMove}
@@ -78,26 +78,26 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
             alt={`${productName} - ${activeImage.alt}`}
             width={600}
             height={600}
-            className="w-full h-full object-contain rounded-md"
+            className="w-full h-full object-contain"
             priority={true}
             data-ai-hint={activeImage.alt}
           />
+        </div>
         
-            {/* Zoom Pane */}
-            <div className={cn(
-                "hidden lg:block absolute left-[102%] top-0 w-full h-full pointer-events-none rounded-md border bg-white shadow-lg z-10",
-                isZooming ? 'opacity-100' : 'opacity-0',
-                'transition-opacity duration-200'
-            )}>
-               <div
-                 className="w-full h-full bg-no-repeat"
-                 style={{
-                    backgroundImage: `url(${activeImage.url})`,
-                    backgroundPosition: `${mousePosition.x}% ${mousePosition.y}%`,
-                    backgroundSize: `${zoomFactor * 100}%`,
-                 }}
-               />
-            </div>
+        {/* Zoom Pane */}
+        <div className={cn(
+            "hidden lg:block absolute left-[102%] top-0 w-full h-full pointer-events-none rounded-md border bg-white shadow-lg z-10",
+            isZooming ? 'opacity-100' : 'opacity-0',
+            'transition-opacity duration-200'
+        )}>
+           <div
+             className="w-full h-full bg-no-repeat"
+             style={{
+                backgroundImage: `url(${activeImage.url})`,
+                backgroundPosition: `${mousePosition.x}% ${mousePosition.y}%`,
+                backgroundSize: `${zoomFactor * 100}%`,
+             }}
+           />
         </div>
       </div>
     </div>
