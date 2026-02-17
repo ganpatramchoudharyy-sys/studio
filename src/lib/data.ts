@@ -50,6 +50,13 @@ export const products: Product[] = [
     name: 'Wireless Over-Ear Headphones',
     description:
       'Experience immersive sound with these noise-cancelling wireless headphones. Long-lasting battery life and comfortable design for all-day wear.',
+    bulletPoints: [
+        'Advanced noise-cancellation technology for an immersive listening experience.',
+        'Up to 30 hours of battery life with quick charging (10 min charge for 5 hours of playback).',
+        'Touch Sensor controls to pause, play, skip tracks, control volume, and answer phone calls.',
+        'Speak-to-chat technology automatically reduces volume during conversations.',
+        'Seamless multi-device pairing.',
+    ],
     images: [findImage('product-1-1'), findImage('product-1-2')],
     price: 199.99,
     category: 'Electronics',
@@ -65,6 +72,12 @@ export const products: Product[] = [
     name: 'Classic Leather Jacket',
     description:
       'A timeless leather jacket made from 100% genuine leather. Perfect for any occasion, adding a touch of classic style to your wardrobe.',
+    bulletPoints: [
+        'Made from 100% high-quality genuine leather.',
+        'Classic biker jacket design with asymmetrical zipper.',
+        'Multiple zippered pockets for secure storage.',
+        'Fully lined for comfort and warmth.',
+    ],
     images: [findImage('product-2-1')],
     price: 249.5,
     category: 'Apparel',
@@ -80,6 +93,12 @@ export const products: Product[] = [
     name: 'Vintage Film Camera',
     description:
       'Capture memories with this beautifully restored vintage film camera. A perfect blend of classic aesthetics and reliable mechanical function.',
+    bulletPoints: [
+        'Authentic 35mm film camera for a true vintage photography experience.',
+        'Fully mechanical operation, no batteries required.',
+        'Comes with a 50mm f/1.8 lens for sharp, beautiful photos.',
+        'Professionally restored and tested.',
+    ],
     images: [findImage('product-3-1')],
     price: 320.0,
     category: 'Electronics',
@@ -92,6 +111,12 @@ export const products: Product[] = [
     name: 'Comfort-Stride Running Shoes',
     description:
       'Engineered for comfort and performance, these running shoes feature advanced cushioning and a breathable mesh upper to keep you going.',
+    bulletPoints: [
+        'Lightweight and breathable engineered mesh upper.',
+        'Responsive foam midsole for high-energy return.',
+        'Durable rubber outsole provides excellent traction.',
+        'Padded collar and tongue for a comfortable fit.',
+    ],
     images: [findImage('product-4-1')],
     price: 135.0,
     category: 'Apparel',
@@ -108,6 +133,13 @@ export const products: Product[] = [
     name: 'Chronos Smartwatch',
     description:
       'Stay connected and track your fitness goals with the Chronos Smartwatch. Features a vibrant AMOLED display, heart rate monitor, and GPS.',
+    bulletPoints: [
+        'Vibrant 1.4-inch AMOLED touch display.',
+        'Comprehensive health tracking: heart rate, SpO2, sleep, and stress.',
+        'Built-in GPS for accurate outdoor activity tracking.',
+        'Up to 10 days of battery life on a single charge.',
+        'Receive notifications for calls, texts, and apps.',
+    ],
     images: [findImage('product-5-1')],
     price: 299.0,
     category: 'Electronics',
@@ -123,6 +155,12 @@ export const products: Product[] = [
     name: 'Modern Ceramic Vase',
     description:
       'An elegant ceramic vase with a minimalist design. Its matte finish and subtle curves make it a perfect centerpiece for any room.',
+    bulletPoints: [
+        'Minimalist Scandinavian design.',
+        'Crafted from high-quality ceramic with a matte finish.',
+        'Water-tight and suitable for fresh flowers.',
+        'Dimensions: 10 inches height, 4 inches diameter.',
+    ],
     images: [findImage('product-6-1')],
     price: 75.0,
     category: 'Home Goods',
@@ -135,6 +173,12 @@ export const products: Product[] = [
     name: 'The Last Wyvern: A Fantasy Epic',
     description:
       'Dive into a world of magic, dragons, and adventure. This bestselling fantasy novel will keep you on the edge of your seat until the very last page.',
+    bulletPoints: [
+        'A New York Times Bestseller.',
+        'Over 500 pages of gripping fantasy adventure.',
+        'Includes a detailed map of the world of Aerthos.',
+        'First book in the "Age of Dragons" trilogy.',
+    ],
     images: [findImage('product-7-1')],
     price: 29.99,
     category: 'Books',
@@ -147,6 +191,12 @@ export const products: Product[] = [
     name: 'Urban Denim Jacket',
     description:
       'A stylish and durable denim jacket for everyday wear. Features a modern fit with classic detailing, perfect for a casual look.',
+    bulletPoints: [
+        'Made from 98% cotton and 2% elastane for a comfortable stretch.',
+        'Classic button-front closure and point collar.',
+        'Two chest flap pockets and two side welt pockets.',
+        'Adjustable button tabs at the waist for a custom fit.',
+    ],
     images: [findImage('product-8-1')],
     price: 89.99,
     category: 'Apparel',

@@ -27,6 +27,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
         </Link>
       </CardHeader>
       <CardContent className="p-4 flex-grow flex flex-col">
+        <p className="text-sm text-muted-foreground mb-1">{product.brand}</p>
         <CardTitle className="text-lg leading-tight mb-2 h-14">
           <Link href={`/products/${product.id}`} className="hover:text-primary transition-colors">
             {product.name}

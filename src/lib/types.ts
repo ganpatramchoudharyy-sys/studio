@@ -2,6 +2,7 @@ export type Product = {
   id: string;
   name: string;
   description: string;
+  bulletPoints?: string[];
   images: { id: string; url: string; alt: string }[];
   price: number;
   category: string;

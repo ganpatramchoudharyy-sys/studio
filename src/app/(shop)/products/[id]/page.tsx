@@ -62,6 +62,17 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
           <p className="text-3xl font-bold text-primary mb-6">${product.price.toFixed(2)}</p>
           <p className="text-muted-foreground leading-relaxed">{product.description}</p>
           
+          {product.bulletPoints && product.bulletPoints.length > 0 && (
+            <div className="mt-6">
+              <h3 className="text-lg font-semibold mb-2">About this item</h3>
+              <ul className="list-disc list-inside space-y-2 text-muted-foreground">
+                {product.bulletPoints.map((point, index) => (
+                  <li key={index}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <Separator className="my-6" />
 
           {product.variants?.color && (
