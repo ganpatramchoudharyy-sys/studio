@@ -87,8 +87,8 @@ export function Header() {
 
         {/* Mobile Header */}
         <div className="md:hidden">
-          <div className="container relative flex h-14 items-center justify-between px-4">
-              <div className="flex items-center">
+          <div className="container grid h-14 grid-cols-3 items-center px-4">
+              <div className="flex items-center justify-start">
                 <Sheet>
                   <SheetTrigger asChild>
                     <Button variant="ghost" size="icon" className="-ml-2">
@@ -138,13 +138,13 @@ export function Header() {
                 </Sheet>
               </div>
 
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+              <div className="flex items-center justify-center">
                 <Link href="/">
                   <Logo className="h-6 w-auto" />
                 </Link>
               </div>
               
-              <div className="flex items-center">
+              <div className="flex items-center justify-end">
                 <Button asChild variant="ghost" size="icon" className="relative">
                   <Link href="/cart">
                     <ShoppingCart className="h-6 w-6" />
