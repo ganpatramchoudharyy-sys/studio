@@ -1,4 +1,4 @@
-import type { Product, Category, Order, Seller, Brand, Payment } from './types';
+import type { Product, Category, Order, Seller, Brand, Payment, AdCampaign } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
 const findImage = (id: string) => {
@@ -266,3 +266,42 @@ export const payments: Payment[] = [
       date: '2024-05-28',
     },
   ];
+
+export const adCampaigns: AdCampaign[] = [
+  {
+    id: 'ad-1',
+    productId: '1',
+    productName: 'Wireless Over-Ear Headphones',
+    sellerId: 'seller-1',
+    status: 'Active',
+    budget: 100.00,
+    startDate: '2024-05-20',
+    endDate: '2024-06-20',
+    clicks: 150,
+    impressions: 12000,
+  },
+  {
+    id: 'ad-2',
+    productId: '4',
+    productName: 'Comfort-Stride Running Shoes',
+    sellerId: 'seller-2',
+    status: 'Paused',
+    budget: 50.00,
+    startDate: '2024-05-15',
+    endDate: '2024-06-15',
+    clicks: 45,
+    impressions: 6500,
+  },
+    {
+    id: 'ad-3',
+    productId: '2',
+    productName: 'Classic Leather Jacket',
+    sellerId: 'seller-2',
+    status: 'Ended',
+    budget: 75.00,
+    startDate: '2024-04-01',
+    endDate: '2024-05-01',
+    clicks: 220,
+    impressions: 18000,
+  },
+];

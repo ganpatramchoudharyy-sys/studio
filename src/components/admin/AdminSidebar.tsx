@@ -13,7 +13,7 @@ import {
   SidebarFooter,
 } from '@/components/ui/sidebar';
 import Logo from '@/components/Logo';
-import { LayoutDashboard, Package, Users, ShoppingCart, LogOut, CreditCard } from 'lucide-react';
+import { LayoutDashboard, Package, Users, ShoppingCart, LogOut, CreditCard, Megaphone, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const menuItems = [
@@ -22,6 +22,8 @@ const menuItems = [
   { href: '/admin/dashboard/sellers', label: 'Sellers', icon: Users },
   { href: '/admin/dashboard/orders', label: 'Orders', icon: ShoppingCart },
   { href: '/admin/dashboard/payments', label: 'Payments', icon: CreditCard },
+  { href: '/admin/dashboard/advertising', label: 'Advertising', icon: Megaphone },
+  { href: '/admin/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
 export function AdminSidebar() {

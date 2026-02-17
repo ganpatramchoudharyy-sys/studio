@@ -65,3 +65,16 @@ export type Payment = {
   status: 'Pending' | 'Paid' | 'Failed';
   date: string;
 };
+
+export type AdCampaign = {
+  id: string;
+  productId: string;
+  productName: string;
+  sellerId: string;
+  status: 'Active' | 'Paused' | 'Ended';
+  budget: number;
+  startDate: string;
+  endDate: string;
+  clicks: number;
+  impressions: number;
+};
