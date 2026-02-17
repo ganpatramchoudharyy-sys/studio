@@ -1,4 +1,4 @@
-import type { Product, Category, Order, Seller, Brand } from './types';
+import type { Product, Category, Order, Seller, Brand, Payment } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
 const findImage = (id: string) => {
@@ -223,3 +223,30 @@ export const orders: Order[] = [
     date: '2024-05-20',
   },
 ];
+
+export const payments: Payment[] = [
+    {
+      id: 'pay-001',
+      resellerName: 'Fashion Forward',
+      orderId: 'order-102',
+      amount: 24.95,
+      status: 'Paid',
+      date: '2024-05-25',
+    },
+    {
+      id: 'pay-002',
+      resellerName: 'Cozy Homes',
+      orderId: 'order-103',
+      amount: 13.50,
+      status: 'Pending',
+      date: '2024-05-22',
+    },
+      {
+      id: 'pay-003',
+      resellerName: 'Electro World',
+      orderId: 'order-101',
+      amount: 50.00,
+      status: 'Pending',
+      date: '2024-05-15',
+    },
+  ];

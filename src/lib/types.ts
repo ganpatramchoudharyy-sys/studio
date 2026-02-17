@@ -56,3 +56,12 @@ export type Seller = {
   storeName: string;
   registrationDate: string;
 };
+
+export type Payment = {
+  id: string;
+  resellerName: string;
+  orderId: string;
+  amount: number;
+  status: 'Pending' | 'Paid' | 'Failed';
+  date: string;
+};

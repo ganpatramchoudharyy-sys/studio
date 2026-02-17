@@ -9,11 +9,13 @@ import { StarRating } from '@/components/StarRating';
 import { ProductImageCarousel } from '@/components/ProductImageCarousel';
 import { useCart } from '@/context/CartContext';
 import { cn } from '@/lib/utils';
-import { Heart } from 'lucide-react';
+import { Heart, Share2 } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export default function ProductDetailPage({ params }: { params: { id: string } }) {
   const product = products.find((p) => p.id === params.id);
   const { addToCart } = useCart();
+  const { toast } = useToast();
 
   const [selectedColor, setSelectedColor] = useState<string | undefined>(product?.variants?.color?.[0]);
   const [selectedSize, setSelectedSize] = useState<string | undefined>(product?.variants?.size?.[0]);
@@ -25,6 +27,24 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
 
   const handleAddToCart = () => {
     addToCart(product, quantity, { color: selectedColor, size: selectedSize });
+  };
+  
+  const handleShare = () => {
+    const url = window.location.href;
+    // In a real app, you might add a reseller ref ID, e.g. `${url}?ref=reseller123`
+    navigator.clipboard.writeText(url).then(() => {
+        toast({
+            title: "Link Copied!",
+            description: "Product link copied to your clipboard.",
+        });
+    }).catch(err => {
+        console.error('Failed to copy: ', err);
+        toast({
+            title: "Error",
+            description: "Could not copy link.",
+            variant: "destructive"
+        });
+    });
   };
 
   return (
@@ -92,6 +112,9 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
             </Button>
             <Button variant="outline" size="icon" aria-label="Add to wishlist">
                 <Heart />
+            </Button>
+             <Button variant="outline" size="icon" aria-label="Share product" onClick={handleShare}>
+                <Share2 />
             </Button>
           </div>
 
