@@ -16,7 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Check, X, MoreHorizontal, User } from 'lucide-react';
+import { Check, X, MoreHorizontal, User, FileUp, FileDown } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -28,9 +28,21 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 export default function AdminSellersPage() {
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Seller Management</CardTitle>
-        <CardDescription>Approve, reject, and manage all sellers on eBazaar.</CardDescription>
+      <CardHeader className="flex flex-row items-center justify-between">
+        <div>
+            <CardTitle>Seller Management</CardTitle>
+            <CardDescription>Approve, reject, and manage all sellers on eBazaar.</CardDescription>
+        </div>
+        <div className="flex gap-2">
+            <Button variant="outline" size="sm">
+                <FileUp className="mr-2 h-4 w-4" />
+                Import
+            </Button>
+            <Button variant="outline" size="sm">
+                <FileDown className="mr-2 h-4 w-4" />
+                Export
+            </Button>
+        </div>
       </CardHeader>
       <CardContent>
         <Table>

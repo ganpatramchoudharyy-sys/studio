@@ -17,7 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, FileUp, FileDown } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -36,11 +36,19 @@ export default function SellerProductsPage() {
           <CardTitle>Your Products</CardTitle>
           <CardDescription>Manage your product listings.</CardDescription>
         </div>
-        <Button asChild>
-          <Link href="/seller/dashboard/products/new">
-            <PlusCircle className="mr-2 h-4 w-4" /> Add Product
-          </Link>
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm">
+            <FileUp className="mr-2 h-4 w-4" /> Import
+          </Button>
+          <Button variant="outline" size="sm">
+            <FileDown className="mr-2 h-4 w-4" /> Export
+          </Button>
+          <Button asChild>
+            <Link href="/seller/dashboard/products/new">
+              <PlusCircle className="mr-2 h-4 w-4" /> Add Product
+            </Link>
+          </Button>
+        </div>
       </CardHeader>
       <CardContent>
         <Table>
