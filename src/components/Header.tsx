@@ -9,10 +9,14 @@ import { useCart } from '@/context/CartContext';
 import {
   Sheet,
   SheetContent,
+  SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useState } from 'react';
 import { ImageSearchDialog } from './ImageSearchDialog';
+import { categories } from '@/lib/data';
+import { Separator } from './ui/separator';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -82,18 +86,61 @@ export function Header() {
         {/* Mobile Header */}
         <div className="md:hidden">
           <div className="container flex h-14 items-center px-4">
-              <div className="flex items-center">
-                <Link href="/" className="ml-2">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="-ml-2">
+                    <Menu className="h-6 w-6" />
+                    <span className="sr-only">Open menu</span>
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-3/4 max-w-sm p-0">
+                  <SheetHeader className="p-4 border-b bg-primary text-primary-foreground">
+                    <SheetTitle>
+                      <Link href="/login" className="flex items-center gap-3">
+                        <div className="bg-background text-primary rounded-full h-10 w-10 flex items-center justify-center">
+                          <User className="h-6 w-6" />
+                        </div>
+                        <div>
+                          <p className="font-bold text-lg">Hello, Sign In</p>
+                        </div>
+                      </Link>
+                    </SheetTitle>
+                  </SheetHeader>
+                  <nav className="flex flex-col p-4 space-y-2 overflow-y-auto">
+                    <div>
+                      <h3 className="font-semibold mb-2 text-base p-2">Shop by Category</h3>
+                      <div className="flex flex-col space-y-1">
+                        {categories.map(category => (
+                          <Link
+                            key={category.id}
+                            href={`/products?category=${category.id}`}
+                            className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary"
+                          >
+                            {category.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                    <Separator />
+                    <div>
+                      <h3 className="font-semibold mb-2 text-base p-2">Help & Settings</h3>
+                      <div className="flex flex-col space-y-1">
+                        <Link href="/login" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Your Account</Link>
+                        <Link href="/seller/dashboard" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Sell on eBazaar</Link>
+                        <Link href="/" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Sign Out</Link>
+                      </div>
+                    </div>
+                  </nav>
+                </SheetContent>
+              </Sheet>
+
+              <div className="flex items-center flex-1 justify-center">
+                <Link href="/">
                   <Logo className="h-6 w-auto" />
                 </Link>
               </div>
-              <div className="flex flex-1 items-center justify-end space-x-1">
-                <Button asChild variant="ghost" size="sm" className="px-2">
-                  <Link href="/login">
-                    Sign in <User className="ml-1 h-4 w-4" />
-                  </Link>
-                </Button>
-                <Button asChild variant="ghost" size="icon" className="relative -mr-2">
+              <div className="flex items-center justify-end">
+                <Button asChild variant="ghost" size="icon" className="relative">
                   <Link href="/cart">
                     <ShoppingCart className="h-6 w-6" />
                     {cartCount > 0 && (
