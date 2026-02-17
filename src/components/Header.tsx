@@ -26,9 +26,11 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-16 items-center">
-          <div className="mr-4 hidden md:flex">
+      <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        
+        {/* Desktop Header */}
+        <div className="container hidden h-16 items-center md:flex">
+          <div className="mr-4 flex">
             <Link href="/" className="mr-6 flex items-center space-x-2">
               <Logo className="h-6 w-auto" />
             </Link>
@@ -44,42 +46,8 @@ export function Header() {
               ))}
             </nav>
           </div>
-
-          {/* Mobile Nav */}
-          <div className="md:hidden">
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Menu className="h-6 w-6" />
-                  <span className="sr-only">Toggle Menu</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="left">
-                <Link href="/" className="mb-8">
-                  <Logo className="h-6 w-auto" />
-                </Link>
-                <nav className="flex flex-col space-y-4">
-                  {navLinks.map(link => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className="text-lg transition-colors hover:text-primary"
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </nav>
-              </SheetContent>
-            </Sheet>
-          </div>
-          <div className="md:hidden flex-1 flex justify-center">
-            <Link href="/" className="flex items-center space-x-2">
-              <Logo className="h-6 w-auto" />
-            </Link>
-          </div>
-
           <div className="flex flex-1 items-center justify-end space-x-2">
-            <div className="hidden sm:block w-full flex-1 md:w-auto md:flex-none">
+            <div className="w-full flex-1 md:w-auto md:flex-none">
               <form>
                 <div className="relative">
                   <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -91,12 +59,6 @@ export function Header() {
                 </div>
               </form>
             </div>
-             <Button asChild variant="ghost" size="icon" className="sm:hidden">
-              <button onClick={() => setImageSearchOpen(true)}>
-                <Camera />
-                <span className="sr-only">Search by image</span>
-              </button>
-            </Button>
             <Button asChild variant="ghost" size="icon">
               <Link href="/login">
                 <User />
@@ -114,6 +76,52 @@ export function Header() {
                 <span className="sr-only">Shopping Cart</span>
               </Link>
             </Button>
+          </div>
+        </div>
+
+        {/* Mobile Header */}
+        <div className="md:hidden">
+          <div className="container flex h-14 items-center px-4">
+              <div className="flex items-center">
+                <Link href="/" className="ml-2">
+                  <Logo className="h-6 w-auto" />
+                </Link>
+              </div>
+              <div className="flex flex-1 items-center justify-end space-x-1">
+                <Button asChild variant="ghost" size="sm" className="px-2">
+                  <Link href="/login">
+                    Sign in <User className="ml-1 h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button asChild variant="ghost" size="icon" className="relative -mr-2">
+                  <Link href="/cart">
+                    <ShoppingCart className="h-6 w-6" />
+                    {cartCount > 0 && (
+                      <span className="absolute top-0 right-0 h-4 w-4 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center">
+                        {cartCount}
+                      </span>
+                    )}
+                    <span className="sr-only">Cart</span>
+                  </Link>
+                </Button>
+              </div>
+          </div>
+          <div className="container pb-3 px-4">
+            <form className="w-full">
+              <div className="relative flex items-center">
+                <Input type="search" placeholder="Search eBazaar" className="h-11 w-full rounded-md border-2 border-muted-foreground/50 bg-background pl-4 pr-24" />
+                <div className="absolute right-1 top-1/2 -translate-y-1/2 flex items-center">
+                  <Button type="button" variant="ghost" size="icon" className="h-9 w-9" onClick={() => setImageSearchOpen(true)}>
+                    <Camera className="h-5 w-5 text-muted-foreground" />
+                    <span className="sr-only">Search by image</span>
+                  </Button>
+                  <Button type="submit" variant="ghost" size="icon" className="h-9 w-9 bg-accent rounded-md text-accent-foreground hover:bg-accent/90">
+                    <Search className="h-5 w-5" />
+                    <span className="sr-only">Search</span>
+                  </Button>
+                </div>
+              </div>
+            </form>
           </div>
         </div>
       </header>
