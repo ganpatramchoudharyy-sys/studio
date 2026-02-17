@@ -13,7 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ImageSearchDialog } from './ImageSearchDialog';
 import { categories } from '@/lib/data';
 import { Separator } from './ui/separator';
@@ -27,13 +27,18 @@ const navLinks = [
 export function Header() {
   const { cartCount } = useCart();
   const [imageSearchOpen, setImageSearchOpen] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         
         {/* Desktop Header */}
-        <div className="container hidden h-16 items-center justify-between md:flex relative">
+        <div className="container hidden h-16 items-center md:grid md:grid-cols-3">
            <div className="flex items-center justify-start">
               <nav className="flex items-center space-x-6 text-sm font-medium">
                 {navLinks.map(link => (
@@ -48,7 +53,7 @@ export function Header() {
               </nav>
             </div>
 
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+          <div className="flex items-center justify-center">
             <Link href="/" className="flex items-center space-x-2">
               <Logo className="h-6 w-auto" />
             </Link>
@@ -89,58 +94,62 @@ export function Header() {
 
         {/* Mobile Header */}
         <div className="md:hidden">
-          <div className="container relative flex h-14 items-center justify-between px-4">
+          <div className="container relative grid h-14 grid-cols-[1fr_auto_1fr] items-center px-4">
               <div className="flex items-center justify-start">
-                <Sheet>
-                  <SheetTrigger asChild>
-                    <Button variant="ghost" size="icon" className="-ml-2">
-                      <Menu className="h-6 w-6" />
-                      <span className="sr-only">Open menu</span>
-                    </Button>
-                  </SheetTrigger>
-                  <SheetContent side="left" className="w-3/4 max-w-sm p-0">
-                    <SheetHeader className="p-4 border-b bg-primary text-primary-foreground">
-                      <SheetTitle>
-                        <Link href="/login" className="flex items-center gap-3">
-                          <div className="bg-background text-primary rounded-full h-10 w-10 flex items-center justify-center">
-                            <User className="h-6 w-6" />
+                {isClient ? (
+                  <Sheet>
+                    <SheetTrigger asChild>
+                      <Button variant="ghost" size="icon" className="-ml-2">
+                        <Menu className="h-6 w-6" />
+                        <span className="sr-only">Open menu</span>
+                      </Button>
+                    </SheetTrigger>
+                    <SheetContent side="left" className="w-3/4 max-w-sm p-0">
+                      <SheetHeader className="p-4 border-b bg-primary text-primary-foreground">
+                        <SheetTitle>
+                          <Link href="/login" className="flex items-center gap-3">
+                            <div className="bg-background text-primary rounded-full h-10 w-10 flex items-center justify-center">
+                              <User className="h-6 w-6" />
+                            </div>
+                            <div>
+                              <p className="font-bold text-lg">Hello, Sign In</p>
+                            </div>
+                          </Link>
+                        </SheetTitle>
+                      </SheetHeader>
+                      <nav className="flex flex-col p-4 space-y-2 overflow-y-auto">
+                        <div>
+                          <h3 className="font-semibold mb-2 text-base p-2">Shop by Category</h3>
+                          <div className="flex flex-col space-y-1">
+                            {categories.map(category => (
+                              <Link
+                                key={category.id}
+                                href={`/products?category=${category.id}`}
+                                className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary"
+                              >
+                                {category.name}
+                              </Link>
+                            ))}
                           </div>
-                          <div>
-                            <p className="font-bold text-lg">Hello, Sign In</p>
+                        </div>
+                        <Separator />
+                        <div>
+                          <h3 className="font-semibold mb-2 text-base p-2">Help & Settings</h3>
+                          <div className="flex flex-col space-y-1">
+                            <Link href="/login" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Your Account</Link>
+                            <Link href="/seller/dashboard" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Sell on eBazaar</Link>
+                            <Link href="/" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Sign Out</Link>
                           </div>
-                        </Link>
-                      </SheetTitle>
-                    </SheetHeader>
-                    <nav className="flex flex-col p-4 space-y-2 overflow-y-auto">
-                      <div>
-                        <h3 className="font-semibold mb-2 text-base p-2">Shop by Category</h3>
-                        <div className="flex flex-col space-y-1">
-                          {categories.map(category => (
-                            <Link
-                              key={category.id}
-                              href={`/products?category=${category.id}`}
-                              className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary"
-                            >
-                              {category.name}
-                            </Link>
-                          ))}
                         </div>
-                      </div>
-                      <Separator />
-                      <div>
-                        <h3 className="font-semibold mb-2 text-base p-2">Help & Settings</h3>
-                        <div className="flex flex-col space-y-1">
-                          <Link href="/login" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Your Account</Link>
-                          <Link href="/seller/dashboard" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Sell on eBazaar</Link>
-                          <Link href="/" className="p-2 rounded-md text-muted-foreground transition-colors hover:text-primary hover:bg-secondary">Sign Out</Link>
-                        </div>
-                      </div>
-                    </nav>
-                  </SheetContent>
-                </Sheet>
+                      </nav>
+                    </SheetContent>
+                  </Sheet>
+                ) : (
+                  <div className="h-10 w-10 -ml-2" />
+                )}
               </div>
 
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+              <div className="flex items-center justify-center">
                 <Link href="/" className="flex items-center justify-center">
                   <Logo className="h-6 w-auto" />
                 </Link>
