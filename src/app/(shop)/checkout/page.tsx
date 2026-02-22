@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useCart } from '@/context/CartContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -14,8 +15,13 @@ export default function CheckoutPage() {
   const { cartItems, cartTotal, cartCount, clearCart } = useCart();
   const router = useRouter();
 
+  useEffect(() => {
+    if (cartCount === 0) {
+      router.push('/');
+    }
+  }, [cartCount, router]);
+
   if (cartCount === 0) {
-    router.push('/');
     return null;
   }
   
